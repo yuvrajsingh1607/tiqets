@@ -1,0 +1,159 @@
+---
+stages:
+  - build
+  - security
+  - deploy
+  - test
+  - report
+
+variables:
+  IMAGE_TAG: $CI_COMMIT_SHORT_SHA
+
+# --- Build -------------------------------------------------------------------
+build_image:
+  stage: build
+  image: docker:24
+  variables:
+    DOCKER_HOST: unix:///var/run/docker.sock
+  script:
+    - echo "Building image $IMAGE_NAME:$IMAGE_TAG"
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    - echo "Saving image $IMAGE_NAME:$IMAGE_TAG as artifact..."
+    - docker save $IMAGE_NAME:$IMAGE_TAG | gzip > image.tar.gz
+    - echo "Build complete."
+  artifacts:
+    paths:
+      - image.tar.gz
+    expire_in: 1 hour
+
+# --- Security ----------------------------------------------------------------
+trivy_scan:
+  stage: security
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  variables:
+    DOCKER_HOST: unix:///var/run/docker.sock
+  script:
+    - trivy image --no-progress --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed $IMAGE_NAME:$IMAGE_TAG > trivy-report.txt 2>&1 || true
+    - grep -A 100 "Report Summary" trivy-report.txt > trivy-clean-report.txt || true
+    - mv trivy-clean-report.txt trivy-report.txt
+  artifacts:
+    paths:
+      - trivy-report.txt
+    expire_in: 1 hour
+
+bandit_sast:
+  stage: security
+  image: python:3.12-slim
+  script:
+    - pip install bandit --quiet
+    - bandit -r app.py -f txt 2>&1 | tee bandit-report.txt || true
+  artifacts:
+    paths:
+      - bandit-report.txt
+    expire_in: 1 hour
+
+secret_detection:
+  stage: security
+  image: python:3.12-slim
+  script:
+    - pip install detect-secrets --quiet
+    - detect-secrets scan --all-files --exclude-files '.*\.gz$' --exclude-files 'kubeconfig\.yaml' 2>&1 | tee secrets-report.txt || true
+  artifacts:
+    paths:
+      - secrets-report.txt
+    expire_in: 1 hour
+
+lint_python:
+  stage: security
+  image: python:3.12-slim
+  script:
+    - pip install flake8 --quiet
+    - flake8 app.py --max-line-length=120 2>&1 | tee lint-python-report.txt || true
+  artifacts:
+    paths:
+      - lint-python-report.txt
+    expire_in: 1 hour
+
+lint_yaml:
+  stage: security
+  image: python:3.12-slim
+  script:
+    - pip install yamllint --quiet
+    - yamllint .gitlab-ci.yml kubernetes/ 2>&1 | tee lint-yaml-report.txt || true
+  artifacts:
+    paths:
+      - lint-yaml-report.txt
+    expire_in: 1 hour
+
+# --- Deploy ------------------------------------------------------------------
+deploy_to_k8s:
+  stage: deploy
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
+  needs:
+    - job: build_image
+  variables:
+    KUBECTL_INSECURE_SKIP_TLS_VERIFY: "true"
+  script:
+    - echo "KUBECONFIG is = $KUBECONFIG"
+    - sed -i "s|IMAGE_PLACEHOLDER|$IMAGE_NAME:$IMAGE_TAG|g" kubernetes/deployment.yaml
+    - echo "Deploying $IMAGE_NAME:$IMAGE_TAG"
+    - kubectl apply -f kubernetes/namespace.yaml
+    - kubectl apply -f kubernetes/deployment.yaml
+    - kubectl apply -f kubernetes/service.yaml
+    - kubectl rollout status deployment/flask-app -n flask-app
+
+# --- Test --------------------------------------------------------------------
+test_deployment:
+  stage: test
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
+  needs:
+    - job: deploy_to_k8s
+  variables:
+    KUBECTL_INSECURE_SKIP_TLS_VERIFY: "true"
+  tags:
+    - linux
+  script:
+    - kubectl get pods -n flask-app
+    - kubectl cluster-info
+    - kubectl get nodes
+
+# --- Report ------------------------------------------------------------------
+security_report:
+  stage: report
+  image: python:3.12-slim
+  dependencies:
+    - trivy_scan
+    - bandit_sast
+    - secret_detection
+    - lint_python
+    - lint_yaml
+  script:
+    - echo "======================================================"
+    - echo "           PIPELINE SECURITY REPORT"
+    - echo "======================================================"
+    - echo ""
+    - echo "--- Trivy Image Scan ---"
+    - cat trivy-report.txt || echo "No trivy report found"
+    - echo ""
+    - echo "--- Bandit SAST ---"
+    - cat bandit-report.txt || echo "No bandit report found"
+    - echo ""
+    - echo "--- Secret Detection ---"
+    - cat secrets-report.txt || echo "No secrets report found"
+    - echo ""
+    - echo "--- Python Lint ---"
+    - cat lint-python-report.txt || echo "No python lint report found"
+    - echo ""
+    - echo "--- YAML Lint ---"
+    - cat lint-yaml-report.txt || echo "No yaml lint report found"
+    - echo ""
+    - echo "======================================================"
+    - echo "           END OF REPORT"
+    - echo "======================================================"
+  allow_failure: true

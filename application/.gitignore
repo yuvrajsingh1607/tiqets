@@ -1,0 +1,8 @@
+kubeconfig.yaml
+kubeconfig.yaml
+image.tar.gz
+trivy-report.txt
+bandit-report.txt
+secrets-report.txt
+lint-python-report.txt
+lint-yaml-report.txt

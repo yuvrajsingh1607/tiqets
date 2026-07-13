@@ -1,0 +1,689 @@
+yuvraj@LAPTOP-NQ4VJFEL:~/Tiqet$ git add app.py
+yuvraj@LAPTOP-NQ4VJFEL:~/Tiqet$ git commit -m "updated code"
+[master d63dc05] updated code
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+yuvraj@LAPTOP-NQ4VJFEL:~/Tiqet$ gcl
+Unable to retrieve default remote branch, falling back to `main`. The default remote branch can be set via `git remote set-head origin <default_branch>`
+  Command failed with exit code 128: git symbolic-ref --short refs/remotes/origin/HEAD
+fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+Using fallback git remote data
+  Command failed with exit code 2: git remote get-url origin
+error: No such remote 'origin'
+parsing and downloads finished in 91 ms.
+build_image      starting docker:24 (build)
+build_image      copied to docker volumes in 1.04 s
+build_image      $ echo "Building image $IMAGE_NAME:$IMAGE_TAG"
+build_image      > Building image flask-app:d63dc054
+build_image      $ docker build -t $IMAGE_NAME:$IMAGE_TAG .
+build_image      > #0 building with "default" instance using docker driver
+build_image      >
+build_image      > #1 [internal] load build definition from Dockerfile
+build_image      > #1 transferring dockerfile: 566B 0.0s done
+build_image      > #1 DONE 0.1s
+build_image      >
+build_image      > #2 [internal] load metadata for docker.io/library/python:3.12.10-slim
+build_image      > #2 DONE 0.0s
+build_image      >
+build_image      > #3 [internal] load .dockerignore
+build_image      > #3 transferring context:
+build_image      > #3 transferring context: 2B done
+build_image      > #3 DONE 0.0s
+build_image      >
+build_image      > #4 [1/7] FROM docker.io/library/python:3.12.10-slim@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+build_image      > #4 resolve docker.io/library/python:3.12.10-slim@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 0.0s done
+build_image      > #4 DONE 0.0s
+build_image      >
+build_image      > #5 [internal] load build context
+build_image      > #5 transferring context: 1.59kB done
+build_image      > #5 DONE 0.0s
+build_image      >
+build_image      > #6 [2/7] RUN groupadd -r appuser && useradd -r -g appuser appuser
+build_image      > #6 CACHED
+build_image      >
+build_image      > #7 [3/7] WORKDIR /app
+build_image      > #7 CACHED
+build_image      >
+build_image      > #8 [4/7] COPY requirements.txt .
+build_image      > #8 CACHED
+build_image      >
+build_image      > #9 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+build_image      > #9 CACHED
+build_image      >
+build_image      > #10 [6/7] COPY app.py .
+build_image      > #10 DONE 0.0s
+build_image      >
+build_image      > #11 [7/7] RUN chown -R appuser:appuser /app
+build_image      > #11 DONE 0.5s
+build_image      >
+build_image      > #12 exporting to image
+build_image      > #12 exporting layers
+build_image      > #12 exporting layers 0.2s done
+build_image      > #12 exporting manifest sha256:09443d40c48f81e66992e6a6b999329065cc96f6a1d44c68c8c2f1fd4f87b2fb 0.0s done
+build_image      > #12 exporting config sha256:062f6e4c0fb3d930952e63b993ceb81d4d18ce1e6fed54f59c55982380ef5c68 0.0s done
+build_image      > #12 exporting attestation manifest sha256:55082e956018307cefe1b75a63cb4f8f9a0f16b0800067e5cf76d3c0a89cc0f1 0.1s done
+build_image      > #12 exporting manifest list sha256:4b75ea54edba9ce58337d178f76844587dabb68d6634635a89b47c2869e65091
+build_image      > #12 exporting manifest list sha256:4b75ea54edba9ce58337d178f76844587dabb68d6634635a89b47c2869e65091 0.0s done
+build_image      > #12 naming to docker.io/library/flask-app:d63dc054 done
+build_image      > #12 unpacking to docker.io/library/flask-app:d63dc054 0.1s done
+build_image      > #12 DONE 0.5s
+build_image      $ echo "Saving image $IMAGE_NAME:$IMAGE_TAG as artifact..."
+build_image      > Saving image flask-app:d63dc054 as artifact...
+build_image      $ docker save $IMAGE_NAME:$IMAGE_TAG | gzip > image.tar.gz
+build_image      $ echo "Build complete."
+build_image      > Build complete.
+build_image      finished in 6.83 s
+build_image      exported artifacts in 1.04 s
+build_image      copied artifacts to cwd in 161 ms
+trivy_scan       starting aquasec/trivy:latest (security)
+bandit_sast      starting python:3.12-slim (security)
+secret_detection starting python:3.12-slim (security)
+lint_python      starting python:3.12-slim (security)
+lint_yaml        starting python:3.12-slim (security)
+deploy_to_k8s    starting bitnami/kubectl:latest (deploy)
+trivy_scan       copied to docker volumes in 2.78 s
+secret_detection copied to docker volumes in 3.56 s
+lint_yaml        copied to docker volumes in 3.68 s
+deploy_to_k8s    copied to docker volumes in 3.94 s
+bandit_sast      copied to docker volumes in 4.06 s
+trivy_scan       imported artifacts in 953 ms
+lint_python      copied to docker volumes in 4.12 s
+trivy_scan       $ trivy image --no-progress --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed $IMAGE_NAME:$IMAGE_TAG > trivy-report.txt 2>&1 || true
+secret_detection imported artifacts in 2.32 s
+deploy_to_k8s    imported artifacts in 2.24 s
+bandit_sast      imported artifacts in 2.03 s
+lint_yaml        imported artifacts in 2.41 s
+lint_python      imported artifacts in 2.19 s
+deploy_to_k8s    $ echo "KUBECONFIG is = $KUBECONFIG"
+deploy_to_k8s    > KUBECONFIG is = kubeconfig.yaml
+deploy_to_k8s    $ sed -i "s|IMAGE_PLACEHOLDER|$IMAGE_NAME:$IMAGE_TAG|g" kubernetes/deployment.yaml
+deploy_to_k8s    $ echo "Deploying $IMAGE_NAME:$IMAGE_TAG"
+deploy_to_k8s    > Deploying flask-app:d63dc054
+deploy_to_k8s    $ kubectl apply -f kubernetes/namespace.yaml
+bandit_sast      $ pip install bandit --quiet
+secret_detection $ pip install detect-secrets --quiet
+lint_yaml        $ pip install yamllint --quiet
+lint_python      $ pip install flake8 --quiet
+deploy_to_k8s    > namespace/flask-app unchanged
+deploy_to_k8s    $ kubectl apply -f kubernetes/deployment.yaml
+deploy_to_k8s    > deployment.apps/flask-app configured
+deploy_to_k8s    $ kubectl apply -f kubernetes/service.yaml
+deploy_to_k8s    > service/flask-app unchanged
+deploy_to_k8s    $ kubectl rollout status deployment/flask-app -n flask-app
+deploy_to_k8s    > Waiting for deployment "flask-app" rollout to finish: 1 out of 2 new replicas have been updated...
+lint_python      > WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+lint_yaml        > WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+lint_python      >
+lint_python      > [notice] A new release of pip is available: 25.0.1 -> 26.1.1
+lint_python      > [notice] To update, run: pip install --upgrade pip
+lint_python      $ flake8 app.py --max-line-length=120 2>&1 | tee lint-python-report.txt || true
+lint_yaml        >
+lint_yaml        > [notice] A new release of pip is available: 25.0.1 -> 26.1.1
+lint_yaml        > [notice] To update, run: pip install --upgrade pip
+lint_yaml        $ yamllint .gitlab-ci.yml kubernetes/ 2>&1 | tee lint-yaml-report.txt || true
+lint_python      finished in 15 s
+lint_yaml        > .gitlab-ci.yml
+lint_yaml        >   38:81     error    line too long (142 > 80 characters)  (line-length)
+lint_yaml        >   39:81     error    line too long (84 > 80 characters)  (line-length)
+lint_yaml        >   62:81     error    line too long (136 > 80 characters)  (line-length)
+lint_yaml        >   73:81     error    line too long (83 > 80 characters)  (line-length)
+lint_yaml        >   84:81     error    line too long (81 > 80 characters)  (line-length)
+lint_yaml        >   102:81    error    line too long (86 > 80 characters)  (line-length)
+lint_yaml        >
+lint_yaml        > kubernetes/service.yaml
+lint_yaml        >   1:1       warning  missing document start "---"  (document-start)
+lint_yaml        >
+lint_yaml        > kubernetes/namespace.yaml
+lint_yaml        >   1:1       warning  missing document start "---"  (document-start)
+lint_yaml        >
+lint_yaml        > kubernetes/deployment.yaml
+lint_yaml        >   1:1       warning  missing document start "---"  (document-start)
+lint_yaml        >
+lint_yaml        finished in 16 s
+trivy_scan       > still running...
+lint_python      exported artifacts in 858 ms
+lint_python      copied artifacts to cwd in 52 ms
+lint_yaml        exported artifacts in 857 ms
+lint_yaml        copied artifacts to cwd in 51 ms
+deploy_to_k8s    > Waiting for deployment "flask-app" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy_to_k8s    > Waiting for deployment "flask-app" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy_to_k8s    > Waiting for deployment "flask-app" rollout to finish: 1 old replicas are pending termination...
+bandit_sast      > still running...
+secret_detection > still running...
+secret_detection > WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+secret_detection >
+secret_detection > [notice] A new release of pip is available: 25.0.1 -> 26.1.1
+secret_detection > [notice] To update, run: pip install --upgrade pip
+secret_detection $ detect-secrets scan --all-files --exclude-files '.*\.gz$' --exclude-files 'kubeconfig\.yaml' 2>&1 | tee secrets-report.txt || true
+secret_detection > {
+secret_detection >   "version": "1.5.0",
+secret_detection >   "plugins_used": [
+secret_detection >     {
+secret_detection >       "name": "ArtifactoryDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "AWSKeyDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "AzureStorageKeyDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "Base64HighEntropyString",
+secret_detection >       "limit": 4.5
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "BasicAuthDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "CloudantDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "DiscordBotTokenDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "GitHubTokenDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "GitLabTokenDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "HexHighEntropyString",
+secret_detection >       "limit": 3.0
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "IbmCloudIamDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "IbmCosHmacDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "IPPublicDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "JwtTokenDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "KeywordDetector",
+secret_detection >       "keyword_exclude": ""
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "MailchimpDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "NpmDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "OpenAIDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "PrivateKeyDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "PypiTokenDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "SendGridDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "SlackDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "SoftlayerDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "SquareOAuthDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "StripeDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "TelegramBotTokenDetector"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "name": "TwilioKeyDetector"
+secret_detection >     }
+secret_detection >   ],
+secret_detection >   "filters_used": [
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.allowlist.is_line_allowlisted"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.common.is_ignored_due_to_verification_policies",
+secret_detection >       "min_level": 2
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_indirect_reference"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_likely_id_string"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_lock_file"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_not_alphanumeric_string"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_potential_uuid"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_prefixed_with_dollar_sign"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_sequential_string"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_swagger_file"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.heuristic.is_templated_secret"
+secret_detection >     },
+secret_detection >     {
+secret_detection >       "path": "detect_secrets.filters.regex.should_exclude_file",
+secret_detection >       "pattern": [
+secret_detection >         ".*\\.gz$",
+secret_detection >         "kubeconfig\\.yaml"
+secret_detection >       ]
+secret_detection >     }
+secret_detection >   ],
+secret_detection >   "results": {},
+secret_detection >   "generated_at": "2026-05-20T09:53:01Z"
+secret_detection > }
+bandit_sast      > WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+secret_detection finished in 21 s
+bandit_sast      >
+bandit_sast      > [notice] A new release of pip is available: 25.0.1 -> 26.1.1
+bandit_sast      > [notice] To update, run: pip install --upgrade pip
+bandit_sast      $ bandit -r app.py -f txt 2>&1 | tee bandit-report.txt || true
+bandit_sast      > [main]       INFO    profile include tests: None
+bandit_sast      > [main]       INFO    profile exclude tests: None
+bandit_sast      > [main]       INFO    cli include tests: None
+bandit_sast      > [main]       INFO    cli exclude tests: None
+bandit_sast      > [main]       INFO    running on Python 3.12.13
+bandit_sast      > Run started:2026-05-20 09:53:02.560924+00:00
+bandit_sast      >
+bandit_sast      > Test results:
+bandit_sast      >      No issues identified.
+bandit_sast      >
+bandit_sast      > Code scanned:
+bandit_sast      >      Total lines of code: 46
+bandit_sast      >      Total lines skipped (#nosec): 0
+bandit_sast      >      Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 1
+bandit_sast      >
+bandit_sast      > Run metrics:
+bandit_sast      >      Total issues (by severity):
+bandit_sast      >              Undefined: 0
+bandit_sast      >              Low: 0
+bandit_sast      >              Medium: 0
+bandit_sast      >              High: 0
+bandit_sast      >      Total issues (by confidence):
+bandit_sast      >              Undefined: 0
+bandit_sast      >              Low: 0
+bandit_sast      >              Medium: 0
+bandit_sast      >              High: 0
+bandit_sast      > Files skipped (0):
+secret_detection exported artifacts in 1.01 s
+secret_detection copied artifacts to cwd in 53 ms
+bandit_sast      finished in 22 s
+bandit_sast      exported artifacts in 921 ms
+bandit_sast      copied artifacts to cwd in 56 ms
+deploy_to_k8s    > Waiting for deployment "flask-app" rollout to finish: 1 old replicas are pending termination...
+deploy_to_k8s    > deployment "flask-app" successfully rolled out
+deploy_to_k8s    finished in 26 s
+trivy_scan       > still running...
+trivy_scan       > still running...
+trivy_scan       > still running...
+trivy_scan       $ grep -A 100 "Report Summary" trivy-report.txt > trivy-clean-report.txt || true
+trivy_scan       $ mv trivy-clean-report.txt trivy-report.txt
+trivy_scan       finished in 53 s
+trivy_scan       exported artifacts in 825 ms
+trivy_scan       copied artifacts to cwd in 52 ms
+test_deployment  starting bitnami/kubectl:latest (test)
+test_deployment  copied to docker volumes in 1.19 s
+test_deployment  $ kubectl get pods -n flask-app
+test_deployment  > NAME                         READY   STATUS    RESTARTS   AGE
+test_deployment  > flask-app-7466599f87-nt49f   1/1     Running   0          46s
+test_deployment  > flask-app-7466599f87-pc6zk   1/1     Running   0          38s
+test_deployment  > flask-app-b86fb8695-zbrg4    0/1     Error     0          67m
+test_deployment  $ kubectl cluster-info
+test_deployment  > Kubernetes control plane is running at https://kubernetes.docker.internal:6443
+test_deployment  > CoreDNS is running at https://kubernetes.docker.internal:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+test_deployment  >
+test_deployment  > To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+test_deployment  $ kubectl get nodes
+test_deployment  > NAME             STATUS   ROLES           AGE   VERSION
+test_deployment  > docker-desktop   Ready    control-plane   79m   v1.32.2
+test_deployment  finished in 3.01 s
+security_report  starting python:3.12-slim (report)
+security_report  copied to docker volumes in 1.27 s
+security_report  imported artifacts in 364 ms
+security_report  $ echo "======================================================"
+security_report  > ======================================================
+security_report  $ echo "           PIPELINE SECURITY REPORT"
+security_report  >            PIPELINE SECURITY REPORT
+security_report  $ echo "======================================================"
+security_report  > ======================================================
+security_report  $ echo ""
+security_report  >
+security_report  $ echo "--- Trivy Image Scan ---"
+security_report  > --- Trivy Image Scan ---
+security_report  $ cat trivy-report.txt || echo "No trivy report found"
+security_report  > Report Summary
+security_report  >
+security_report  > ┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+security_report  > │                                      Target                                      │    Type    │ Vulnerabilities │ Secrets │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ flask-app:d63dc054 (debian 12.11)                                                │   debian   │       38        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/blinker-1.9.0.dist-info/METADATA          │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/click-8.4.0.dist-info/METADATA            │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/deprecated-1.3.1.dist-info/METADATA       │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/flask-3.1.3.dist-info/METADATA            │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/flask_limiter-4.1.1.dist-info/METADATA    │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/itsdangerous-2.2.0.dist-info/METADATA     │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/METADATA           │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/limits-5.8.0.dist-info/METADATA           │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/markupsafe-3.0.3.dist-info/METADATA       │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/ordered_set-4.1.0.dist-info/METADATA      │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/packaging-26.2.dist-info/METADATA         │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA             │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/typing_extensions-4.15.0.dist-info/METAD- │ python-pkg │        0        │    -    │
+security_report  > │ ATA                                                                              │            │                 │         │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/werkzeug-3.1.8.dist-info/METADATA         │ python-pkg │        0        │    -    │
+security_report  > ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security_report  > │ usr/local/lib/python3.12/site-packages/wrapt-2.1.2.dist-info/METADATA            │ python-pkg │        0        │    -    │
+security_report  > └──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+security_report  > Legend:
+security_report  > - '-': Not scanned
+security_report  > - '0': Clean (no security findings detected)
+security_report  >
+security_report  >
+security_report  > For OSS Maintainers: VEX Notice
+security_report  > --------------------------------
+security_report  > If you're an OSS maintainer and Trivy has detected vulnerabilities in your project that you believe are not actually exploitable, consider issuing a VEX (Vulnerability Exploitability eXchange) statement.
+security_report  > VEX allows you to communicate the actual status of vulnerabilities in your project, improving security transparency and reducing false positives for your users.
+security_report  > Learn more and start using VEX: https://trivy.dev/docs/v0.70/guide/supply-chain/vex/repo#publishing-vex-documents
+security_report  >
+security_report  > To disable this notice, set the TRIVY_DISABLE_VEX_NOTICE environment variable.
+security_report  >
+security_report  >
+security_report  > flask-app:d63dc054 (debian 12.11)
+security_report  > =================================
+security_report  > Total: 38 (HIGH: 31, CRITICAL: 7)
+security_report  >
+security_report  > ┌────────────────────┬────────────────┬──────────┬────────┬───────────────────┬────────────────────┬──────────────────────────────────────────────────────────────┐
+security_report  > │      Library       │ Vulnerability  │ Severity │ Status │ Installed Version │   Fixed Version    │                            Title                             │
+security_report  > ├────────────────────┼────────────────┼──────────┼────────┼───────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │ gpgv               │ CVE-2025-68973 │ HIGH     │ fixed  │ 2.2.40-1.1        │ 2.2.40-1.1+deb12u2 │ GnuPG: GnuPG: Information disclosure and potential arbitrary │
+security_report  > │                    │                │          │        │                   │                    │ code execution via out-of-bounds write...                    │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2025-68973                   │
+security_report  > ├────────────────────┼────────────────┤          │        ├───────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │ libc-bin           │ CVE-2025-4802  │          │        │ 2.36-9+deb12u10   │ 2.36-9+deb12u11    │ glibc: static setuid binary dlopen may incorrectly search    │
+security_report  > │                    │                │          │        │                   │                    │ LD_LIBRARY_PATH                                              │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2025-4802                    │
+security_report  > │                    ├────────────────┤          │        │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │                    │ CVE-2026-0861  │          │        │                   │ 2.36-9+deb12u14    │ glibc: Integer overflow in memalign leads to heap corruption │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-0861                    │
+security_report  > ├────────────────────┼────────────────┤          │        │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │ libc6              │ CVE-2025-4802  │          │        │                   │ 2.36-9+deb12u11    │ glibc: static setuid binary dlopen may incorrectly search    │
+security_report  > │                    │                │          │        │                   │                    │ LD_LIBRARY_PATH                                              │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2025-4802                    │
+security_report  > │                    ├────────────────┤          │        │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │                    │ CVE-2026-0861  │          │        │                   │ 2.36-9+deb12u14    │ glibc: Integer overflow in memalign leads to heap corruption │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-0861                    │
+security_report  > ├────────────────────┼────────────────┤          │        ├───────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │ libcap2            │ CVE-2026-4878  │          │        │ 1:2.66-4+deb12u1  │ 1:2.66-4+deb12u3   │ libcap: libcap: Privilege escalation via TOCTOU race         │
+security_report  > │                    │                │          │        │                   │                    │ condition in cap_set_file()                                  │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-4878                    │
+security_report  > ├────────────────────┼────────────────┼──────────┤        ├───────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │ libgnutls30        │ CVE-2026-33845 │ CRITICAL │        │ 3.7.9-2+deb12u4   │ 3.7.9-2+deb12u7    │ gnutls: GnuTLS: Denial of Service via DTLS zero-length       │
+security_report  > │                    │                │          │        │                   │                    │ fragment                                                     │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-33845                   │
+security_report  > │                    ├────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+security_report  > │                    │ CVE-2026-42010 │          │        │                   │                    │ gnutls: gnutls: Authentication Bypass via NUL Character in   │
+security_report  > │                    │                │          │        │                   │                    │ Username                                                     │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-42010                   │
+security_report  > │                    ├────────────────┼──────────┤        │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │                    │ CVE-2025-32988 │ HIGH     │        │                   │ 3.7.9-2+deb12u5    │ gnutls: Vulnerability in GnuTLS otherName SAN export         │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2025-32988                   │
+security_report  > │                    ├────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+security_report  > │                    │ CVE-2025-32990 │          │        │                   │                    │ gnutls: Vulnerability in GnuTLS certtool template parsing    │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2025-32990                   │
+security_report  > │                    ├────────────────┤          │        │                   ├────────────────────┼──────────────────────────────────────────────────────────────┤
+security_report  > │                    │ CVE-2026-33846 │          │        │                   │ 3.7.9-2+deb12u7    │ gnutls: GnuTLS: Denial of Service via heap buffer overflow   │
+security_report  > │                    │                │          │        │                   │                    │ in DTLS handshake...                                         │
+security_report  > │                    │                │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-33846                   │
+security_report  > │                    ├────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+security_report  > │                    │ CVE-2026-3833  │          │        │                   │                    │ gnutls: GnuTLS: Policy bypass due to case-sensitive          │
+security_report  > │                    │                │          │        │                   │                    │ nameConstraints comparison                                   │
+security_report  $ echo ""
+security_report  >
+security_report  $ echo "--- Bandit SAST ---"
+security_report  > --- Bandit SAST ---
+security_report  $ cat bandit-report.txt || echo "No bandit report found"
+security_report  > [main]       INFO    profile include tests: None
+security_report  > [main]       INFO    profile exclude tests: None
+security_report  > [main]       INFO    cli include tests: None
+security_report  > [main]       INFO    cli exclude tests: None
+security_report  > [main]       INFO    running on Python 3.12.13
+security_report  > Run started:2026-05-20 09:53:02.560924+00:00
+security_report  >
+security_report  > Test results:
+security_report  >      No issues identified.
+security_report  >
+security_report  > Code scanned:
+security_report  >      Total lines of code: 46
+security_report  >      Total lines skipped (#nosec): 0
+security_report  >      Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 1
+security_report  >
+security_report  > Run metrics:
+security_report  >      Total issues (by severity):
+security_report  >              Undefined: 0
+security_report  >              Low: 0
+security_report  >              Medium: 0
+security_report  >              High: 0
+security_report  >      Total issues (by confidence):
+security_report  >              Undefined: 0
+security_report  >              Low: 0
+security_report  >              Medium: 0
+security_report  >              High: 0
+security_report  > Files skipped (0):
+security_report  $ echo ""
+security_report  >
+security_report  $ echo "--- Secret Detection ---"
+security_report  > --- Secret Detection ---
+security_report  $ cat secrets-report.txt || echo "No secrets report found"
+security_report  > {
+security_report  >   "version": "1.5.0",
+security_report  >   "plugins_used": [
+security_report  >     {
+security_report  >       "name": "ArtifactoryDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "AWSKeyDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "AzureStorageKeyDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "Base64HighEntropyString",
+security_report  >       "limit": 4.5
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "BasicAuthDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "CloudantDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "DiscordBotTokenDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "GitHubTokenDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "GitLabTokenDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "HexHighEntropyString",
+security_report  >       "limit": 3.0
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "IbmCloudIamDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "IbmCosHmacDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "IPPublicDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "JwtTokenDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "KeywordDetector",
+security_report  >       "keyword_exclude": ""
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "MailchimpDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "NpmDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "OpenAIDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "PrivateKeyDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "PypiTokenDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "SendGridDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "SlackDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "SoftlayerDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "SquareOAuthDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "StripeDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "TelegramBotTokenDetector"
+security_report  >     },
+security_report  >     {
+security_report  >       "name": "TwilioKeyDetector"
+security_report  >     }
+security_report  >   ],
+security_report  >   "filters_used": [
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.allowlist.is_line_allowlisted"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.common.is_ignored_due_to_verification_policies",
+security_report  >       "min_level": 2
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_indirect_reference"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_likely_id_string"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_lock_file"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_not_alphanumeric_string"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_potential_uuid"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_prefixed_with_dollar_sign"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_sequential_string"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_swagger_file"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.heuristic.is_templated_secret"
+security_report  >     },
+security_report  >     {
+security_report  >       "path": "detect_secrets.filters.regex.should_exclude_file",
+security_report  >       "pattern": [
+security_report  >         ".*\\.gz$",
+security_report  >         "kubeconfig\\.yaml"
+security_report  >       ]
+security_report  >     }
+security_report  >   ],
+security_report  >   "results": {},
+security_report  >   "generated_at": "2026-05-20T09:53:01Z"
+security_report  > }
+security_report  $ echo ""
+security_report  >
+security_report  $ echo "--- Python Lint ---"
+security_report  > --- Python Lint ---
+security_report  $ cat lint-python-report.txt || echo "No python lint report found"
+security_report  $ echo ""
+security_report  >
+security_report  $ echo "--- YAML Lint ---"
+security_report  > --- YAML Lint ---
+security_report  $ cat lint-yaml-report.txt || echo "No yaml lint report found"
+security_report  > .gitlab-ci.yml
+security_report  >   38:81     error    line too long (142 > 80 characters)  (line-length)
+security_report  >   39:81     error    line too long (84 > 80 characters)  (line-length)
+security_report  >   62:81     error    line too long (136 > 80 characters)  (line-length)
+security_report  >   73:81     error    line too long (83 > 80 characters)  (line-length)
+security_report  >   84:81     error    line too long (81 > 80 characters)  (line-length)
+security_report  >   102:81    error    line too long (86 > 80 characters)  (line-length)
+security_report  >
+security_report  > kubernetes/service.yaml
+security_report  >   1:1       warning  missing document start "---"  (document-start)
+security_report  >
+security_report  > kubernetes/namespace.yaml
+security_report  >   1:1       warning  missing document start "---"  (document-start)
+security_report  >
+security_report  > kubernetes/deployment.yaml
+security_report  >   1:1       warning  missing document start "---"  (document-start)
+security_report  >
+security_report  $ echo ""
+security_report  >
+security_report  $ echo "======================================================"
+security_report  > ======================================================
+security_report  $ echo "           END OF REPORT"
+security_report  >            END OF REPORT
+security_report  $ echo "======================================================"
+security_report  > ======================================================
+security_report  finished in 2.76 s
+
+ PASS  build_image
+ PASS  trivy_scan
+ PASS  bandit_sast
+ PASS  secret_detection
+ PASS  lint_python
+ PASS  lint_yaml
+ PASS  deploy_to_k8s
+ PASS  test_deployment
+ PASS  security_report
+pipeline finished in 1.12 min
+yuvraj@LAPTOP-NQ4VJFEL:~/Tiqet$
